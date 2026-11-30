@@ -179,8 +179,8 @@ jobs:
                   applicationId System.getenv('PACKAGE_NAME') ?: 'io.github.karamegy.giti'
                   minSdkVersion 24
                   targetSdkVersion 36
-                  versionCode 10012
-                  versionName "10.1.2"
+                  versionCode 10013
+                  versionName "10.1.3"
               }
               signingConfigs {
                   release {
