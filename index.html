@@ -3,10 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>مكتبة الألعاب الفضائية ومتجر الأساطير</title>
     
+    <!-- ================= تحسين محركات البحث (SEO) ومتاجر التطبيقات (ASO) ================= -->
+    <title>مكتبة الألعاب الفضائية ومتجر الأساطير | حرب الفضاء والأسطول الفرعوني</title>
+    <meta name="description" content="العب مجاناً مكتبة الألعاب الفضائية ومتجر الأساطير: 11 لعبة أكشن ومغامرات فضائية مثيرة! واجه الأسطول الفرعوني ومرتزقة المجرة والزعماء العمالقة بأسلحة الليزر المتطورة، النبضة الكهرومغناطيسية EMP، الشعاع الكوني، ولعب ثنائي 1v1 على نفس الشاشة لجميع الأعمار.">
+    <meta name="keywords" content="مكتبة الألعاب الفضائية, ألعاب فضاء, حرب الفضاء, ألعاب أركيد, إطلاق نار فضائي, الأسطول الفرعوني, ألعاب مجانية, ألعاب أطفال وعائلة, لعب ثنائي 1v1, ألعاب بدون نت, متجر أساطير الفضاء, Space Shooter, Galaxy War, Arcade Space Game, GITI Tech">
+    <meta name="author" content="كرم حمدي (Karam Hamdy - GITI Tech)">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="rating" content="General">
+    <meta name="distribution" content="global">
+    <meta name="language" content="Arabic">
+    <link rel="canonical" href="https://karamegy.github.io/giti/">
+
+    <!-- وسوم تطبيقات الويب التقدمية والمتاجر (PWA / TWA / ASO) -->
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#0b0c2a">
+    <meta name="application-name" content="مكتبة الألعاب الفضائية">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ألعاب الفضاء">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- وسوم المشاركة الاجتماعية (Open Graph & Twitter Cards) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="مكتبة الألعاب الفضائية ومتجر الأساطير">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="مكتبة الألعاب الفضائية ومتجر الأساطير | 11 معركة فضائية مجانية">
+    <meta property="og:description" content="انطلق بمركبتك الفضائية وواجه الأسطول الفرعوني والزعماء العمالقة بأسلحة الليزر والصواريخ الموجهة والنبضة الكهرومغناطيسية. مجانية وآمنة لجميع الأعمار.">
+    <meta property="og:url" content="https://karamegy.github.io/giti/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="مكتبة الألعاب الفضائية ومتجر الأساطير">
+    <meta name="twitter:description" content="11 لعبة فضائية مشوقة + وضع لعب ثنائي 1v1 + متجر أساطير الفضاء المجاني لجميع الأعمار.">
+
+    <!-- البيانات المنظمة لخوارزميات جوجل (Schema.org VideoGame & WebApplication) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "مكتبة الألعاب الفضائية ومتجر الأساطير",
+      "alternateName": ["السيما والفضاء", "Space Arcade Library & Legends Store"],
+      "description": "مكتبة تضم 11 لعبة فضائية وأركيد متكاملة تشمل معارك الأسطول الفرعوني والمرتزقة والزعماء العمالقة مع نظام أسلحة متطور ولعب ثنائي على نفس الشاشة.",
+      "url": "https://karamegy.github.io/giti/",
+      "inLanguage": "ar",
+      "genre": ["Arcade", "Space Shooter", "Action", "Family Game"],
+      "gamePlatform": ["Android", "Web Browser", "Mobile Web"],
+      "operatingSystem": "Android, iOS, Windows, Web",
+      "applicationCategory": "GameApplication",
+      "playMode": ["SinglePlayer", "MultiPlayer"],
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedMinAge": 3,
+        "suggestedMaxAge": 99
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "كرم حمدي (Karam Hamdy)"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GITI Tech"
+      }
+    }
+    </script>
+    <!-- ================================================================================= -->
 
     <!-- CSS External -->
     <link rel="stylesheet" href="style.css">
@@ -32,8 +98,11 @@
         <!-- إشعار التنبيهات والإنجازات (Toast Notification) -->
         <div id="achievement-toast">🏆 تم إتمام العملية بنجاح!</div>
 
+        <!-- إشعار المستوى والزعيم داخل المعركة -->
+        <div id="wave-banner">⚔️ المستوى 1: دورية الأساطير الفضائية</div>
+
         <!-- الزر العائم لمتجر الأساطير (FAB) -->
-        <button id="floating-store-btn" class="floating-fab" onclick="openStoreFromIndex()" title="متجر أساطير الفضاء">🛒</button>
+        <button id="floating-store-btn" class="floating-fab" onclick="openStoreFromIndex()" title="متجر أساطير الفضاء" aria-label="فتح متجر أساطير الفضاء">🛒</button>
 
         <!-- نافذة حقيبة المقتنيات (Inventory Modal) -->
         <div id="inventory-modal">
@@ -88,17 +157,17 @@
             </div>
 
             <div id="sec-games" class="section-container active-section">
-                <p style="color: #00f3ff; font-size: 0.8rem; margin: 2px 0 8px 0;">🎮 الأقسام الرئيسية للألعاب الفضائية:</p>
-                <button class="btn" onclick="openGame(1)">⭐ 1. صائد النجوم الكلاسيكي</button>
-                <button class="btn btn-secondary" onclick="openGame(2)">☄️ 2. تحدي النيازك القاتلة</button>
+                <p style="color: #00f3ff; font-size: 0.8rem; margin: 2px 0 8px 0;">🎮 معارك الفضاء والمراكب الفرعونية والمرتزقة:</p>
+                <button class="btn" onclick="openGame(1)">⭐ 1. صائد النجوم والأسطول الفرعوني</button>
+                <button class="btn btn-secondary" onclick="openGame(2)">☄️ 2. تحدي النيازك وكمين المرتزقة</button>
                 <button class="btn btn-purple" onclick="openGame(3)">🚀 3. غزو الفضاء السريع</button>
-                <button class="btn btn-orange" onclick="openGame(4)">💎 4. جامع الألماس والمجرات</button>
+                <button class="btn btn-orange" onclick="openGame(4)">💎 4. جامع الألماس وحراس المعبد</button>
                 <button class="btn btn-red" onclick="openGame(5)">⚡ 5. حرب الثقوب السوداء</button>
-                <button class="btn" style="background: linear-gradient(45deg, #00cec9, #0984e3);" onclick="openGame(6)">🛡️ 6. معركة حقول الألغام</button>
+                <button class="btn" style="background: linear-gradient(45deg, #00cec9, #0984e3);" onclick="openGame(6)">🛡️ 6. معركة حقول الألغام والطرادات</button>
                 <button class="btn btn-purple" onclick="openGame(7)">🌀 7. سباق الثقوب الدودية</button>
-                <button class="btn btn-orange" onclick="openGame(8)">🔥 8. حرب الليزر والصواريخ</button>
-                <button class="btn btn-red" onclick="openGame(9)">👑 9. معركة الزعيم الأخير (Boss)</button>
-                <button class="btn" style="background: linear-gradient(45deg, #27ae60, #2ecc71);" onclick="openGame(10)">🔒 10. معركة الحصار الفضائي</button>
+                <button class="btn btn-orange" onclick="openGame(8)">🔥 8. حرب الليزر والصواريخ المتطورة</button>
+                <button class="btn btn-red" onclick="openGame(9)">👑 9. معركة الزعماء العمالقة (Boss Rush)</button>
+                <button class="btn" style="background: linear-gradient(45deg, #27ae60, #2ecc71);" onclick="openGame(10)">🔒 10. معركة الحصار الفضائي الشاملة</button>
                 <button class="btn" style="background: linear-gradient(45deg, #3498db, #9b59b6);" onclick="openSplitScreenGame()">👥 11. صراع المجرّتين (لعب ثنائي 1v1)</button>
             </div>
 
@@ -383,18 +452,44 @@
         <!-- 7. واجهة أزرار الـ UI أثناء اللعب -->
         <div id="ui" style="display: none;">
             <div class="ui-badge">⭐ <span id="score">0</span></div>
+            <div class="ui-badge" style="border-color:#f1c40f; color:#f1c40f;">⚔️ م<span id="level-display">1</span></div>
             <div class="ui-badge">❤️ <span id="lives">12</span></div>
             <div class="ui-badge">💎 <span id="live-gems">0</span></div>
-            <button id="snap-btn" onclick="takeGameSnapshot()" title="لقطة شاشة للشات">📸</button>
-            <button id="home-btn" onclick="returnToMenu()">🏠</button>
-            <button id="pause-btn" onclick="togglePause()">⏸️</button>
+            <button id="sound-btn" onclick="toggleGameSound()" title="الصوت" aria-label="كتم أو تشغيل الصوت">🔊</button>
+            <button id="snap-btn" onclick="takeGameSnapshot()" title="لقطة شاشة للشات" aria-label="التقاط لقطة شاشة">📸</button>
+            <button id="home-btn" onclick="returnToMenu()" aria-label="العودة للقائمة الرئيسية">🏠</button>
+            <button id="pause-btn" onclick="togglePause()" aria-label="إيقاف مؤقت">⏸️</button>
+        </div>
+
+        <!-- شريط طاقة زعيم المستوى (Boss HP Bar) -->
+        <div id="boss-hud" style="display: none;">
+            <div class="boss-hud-header">
+                <span id="boss-name-label">👑 سفينة القيادة الفرعونية: حورس الأكبر</span>
+                <span id="boss-hp-text">100%</span>
+            </div>
+            <div class="boss-hp-track">
+                <div id="boss-hp-fill"></div>
+            </div>
         </div>
 
         <div id="player" style="display: none;">🛸</div>
 
-        <!-- 8. أزرار التحكم السفلي -->
+        <!-- شعاع الليزر الكوني المستمر -->
+        <div id="hyper-beam" style="display: none;"></div>
+
+        <!-- 8. أزرار التحكم والأسلحة التكتيكية -->
         <div id="controls" style="display: none;">
-            <button class="fire-btn" id="fire-btn" title="إطلاق النار">⚡</button>
+            <button class="special-weapon-btn" id="emp-btn" onclick="activateEMP()" title="نبضة كهرومغناطيسية" aria-label="تفعيل النبضة الكهرومغناطيسية">
+                <span class="sw-icon">🌀</span>
+                <span class="sw-label" id="emp-charge-text">100%</span>
+            </button>
+
+            <button class="fire-btn" id="fire-btn" title="إطلاق النار" aria-label="إطلاق الليزر والصواريخ">⚡</button>
+
+            <button class="special-weapon-btn beam-btn" id="beam-btn" onclick="activateHyperBeam()" title="شعاع كوني مدمر" aria-label="تفعيل الشعاع الكوني المستمر">
+                <span class="sw-icon">☀️</span>
+                <span class="sw-label" id="beam-charge-text">100%</span>
+            </button>
         </div>
     </div>
 
