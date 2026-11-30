@@ -176,6 +176,7 @@ body.kids-theme .tab-btn.active {
     z-index: 1;
     animation: rotateNebula 30s linear infinite;
     will-change: transform;
+    pointer-events: none;
 }
 @keyframes rotateNebula {
     from { transform: rotate(0deg) scale(1); }
@@ -189,6 +190,7 @@ body.kids-theme .tab-btn.active {
     animation: moveStar linear infinite;
     z-index: 2;
     will-change: transform;
+    pointer-events: none;
 }
 @keyframes moveStar {
     from { transform: translateZ(0) translateY(-10px); opacity: 0.2; }
@@ -197,49 +199,113 @@ body.kids-theme .tab-btn.active {
 
 @keyframes shake {
     0% { transform: translate(0, 0); }
-    20% { transform: translate(-14px, 7px); }
-    40% { transform: translate(14px, -7px); }
-    60% { transform: translate(-7px, -7px); }
-    80% { transform: translate(7px, 7px); }
+    20% { transform: translate(-10px, 5px); }
+    40% { transform: translate(10px, -5px); }
+    60% { transform: translate(-5px, -5px); }
+    80% { transform: translate(5px, 5px); }
     100% { transform: translate(0, 0); }
 }
-.shake { animation: shake 0.3s ease-in-out; }
+.shake { animation: shake 0.28s ease-in-out; }
 
 #ui {
     position: absolute;
-    top: calc(15px + env(safe-area-inset-top));
-    left: 15px;
-    right: 15px;
+    top: calc(12px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 4px;
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: bold;
-    z-index: 10;
+    z-index: 12;
     text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
 }
 
 .ui-badge {
     background: rgba(0, 243, 255, 0.15);
-    padding: 5px 10px;
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
+    padding: 4px 8px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
     border: 1px solid rgba(0, 243, 255, 0.4);
+    white-space: nowrap;
 }
 
-#pause-btn, #home-btn, #snap-btn {
+#pause-btn, #home-btn, #snap-btn, #sound-btn {
     background: #ff3838;
     border: none;
     color: white;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
-    box-shadow: 0 0 12px rgba(255, 56, 56, 0.6);
+    font-size: 0.75rem;
+    box-shadow: 0 0 10px rgba(255, 56, 56, 0.5);
 }
-#home-btn { background: #00cec9; box-shadow: 0 0 12px rgba(0, 206, 201, 0.6); }
-#snap-btn { background: #9b59b6; box-shadow: 0 0 12px rgba(155, 89, 182, 0.6); }
+#home-btn { background: #00cec9; box-shadow: 0 0 10px rgba(0, 206, 201, 0.5); }
+#snap-btn { background: #9b59b6; box-shadow: 0 0 10px rgba(155, 89, 182, 0.5); }
+#sound-btn { background: #2980b9; box-shadow: 0 0 10px rgba(41, 128, 185, 0.5); }
+
+/* شريط طاقة الزعيم (Boss HUD) */
+#boss-hud {
+    position: absolute;
+    top: calc(48px + env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+    background: rgba(15, 10, 30, 0.88);
+    border: 1px solid #f1c40f;
+    border-radius: 10px;
+    padding: 5px 10px;
+    z-index: 12;
+    box-shadow: 0 0 18px rgba(241, 196, 15, 0.45);
+}
+.boss-hud-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    font-weight: bold;
+    color: #ffd32a;
+    margin-bottom: 3px;
+}
+.boss-hp-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    overflow: hidden;
+}
+#boss-hp-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3838, #f1c40f);
+    transition: width 0.12s linear;
+}
+
+/* بانر إعلان الموجات والزعماء داخل اللعب */
+#wave-banner {
+    position: absolute;
+    top: calc(88px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: linear-gradient(90deg, rgba(11, 12, 42, 0.92), rgba(44, 22, 84, 0.92));
+    border: 1px solid #ffd32a;
+    color: #ffd32a;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 0 20px rgba(255, 211, 42, 0.5);
+    z-index: 14;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#wave-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
 
 #controls {
     position: absolute;
@@ -249,9 +315,14 @@ body.kids-theme .tab-btn.active {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 18px;
     padding: 0 20px;
     box-sizing: border-box;
     z-index: 15;
+    pointer-events: none;
+}
+#controls .fire-btn {
+    pointer-events: auto;
 }
 
 #bottom-nav-bar {
@@ -299,7 +370,6 @@ body.kids-theme .tab-btn.active {
     background: rgba(0, 243, 255, 0.08);
 }
 
-/* إصلاح التجاوب والتمرير لكافة الأقسام والشاشات */
 .section-container {
     display: none;
     flex-direction: column;
@@ -331,18 +401,17 @@ body.kids-theme .tab-btn.active {
     border: 2px solid #ff3838;
     font-size: 1.3rem;
     font-weight: bold;
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
     box-shadow: 0 0 20px rgba(255, 56, 56, 0.7);
     color: white;
     cursor: pointer;
-    backdrop-filter: blur(10px);
     display: flex;
     justify-content: center;
     align-items: center;
     outline: none;
-    transition: all 0.2s ease;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
     padding: 0;
 }
 .fire-btn:active, .fire-btn.active-touch {
@@ -351,36 +420,80 @@ body.kids-theme .tab-btn.active {
 .fire-btn.auto-fire-active {
     background: linear-gradient(135deg, #00cec9, #0984e3) !important;
     border-color: #00f3ff !important;
-    box-shadow: 0 0 30px #00f3ff !important;
-    animation: autoFirePulse 0.6s infinite alternate;
-}
-@keyframes autoFirePulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.1); }
+    box-shadow: 0 0 28px #00f3ff !important;
 }
 
+/* أزرار الأسلحة الخاصة (EMP + Hyper Beam) */
+.special-weapon-btn {
+    pointer-events: auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid #00f3ff;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.25) 0%, rgba(10, 15, 35, 0.92) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+    transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    padding: 0;
+    outline: none;
+}
+.special-weapon-btn.beam-btn {
+    border-color: #f1c40f;
+    background: radial-gradient(circle, rgba(241, 196, 15, 0.28) 0%, rgba(30, 15, 10, 0.92) 100%);
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.55);
+}
+.special-weapon-btn.not-ready {
+    opacity: 0.45;
+    filter: grayscale(0.7);
+    box-shadow: none;
+}
+.special-weapon-btn.ready-pulse {
+    animation: weaponReadyGlow 1s infinite alternate;
+}
+@keyframes weaponReadyGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.09); }
+}
+.sw-icon {
+    font-size: 1.15rem;
+    line-height: 1.1;
+}
+.sw-label {
+    font-size: 0.58rem;
+    font-weight: bold;
+    color: #00f3ff;
+}
+.beam-btn .sw-label {
+    color: #ffd32a;
+}
+
+/* مركبة اللاعب (GPU Accelerated via translate3d) */
 #player {
     position: absolute;
-    bottom: calc(110px + env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%) translateZ(0);
-    width: 65px;
-    height: 65px;
-    font-size: 3.2rem;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    font-size: 3.1rem;
     text-align: center;
-    line-height: 65px;
-    z-index: 5;
-    filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.8));
-    transition: transform 0.05s ease-out;
-    will-change: transform, left;
+    line-height: 64px;
+    z-index: 6;
+    filter: drop-shadow(0 0 16px rgba(0, 243, 255, 0.85));
+    will-change: transform;
+    pointer-events: none;
 }
 #player::after {
     content: '🔥';
     position: absolute;
-    bottom: -15px;
+    bottom: -14px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     animation: flameFlicker 0.1s infinite alternate;
 }
 @keyframes flameFlicker {
@@ -389,40 +502,156 @@ body.kids-theme .tab-btn.active {
 }
 
 .shield-active {
-    filter: drop-shadow(0 0 30px #00f3ff) !important;
+    border-radius: 50%;
+    box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.75), 0 0 22px rgba(0, 243, 255, 0.85);
 }
 
+/* العناصر والمراكب الحربية (GPU Accelerated) */
 .item {
     position: absolute;
-    width: 45px;
-    height: 45px;
-    font-size: 2.2rem;
+    top: 0;
+    left: 0;
+    width: 46px;
+    height: 46px;
+    font-size: 2.1rem;
     text-align: center;
-    line-height: 45px;
+    line-height: 46px;
     z-index: 4;
-    transform: translateZ(0);
-    will-change: transform, top;
+    will-change: transform;
+    pointer-events: none;
 }
 
-.laser-l1 { position: absolute; width: 6px; height: 24px; background: #00f3ff; box-shadow: 0 0 18px #00f3ff; border-radius: 3px; z-index: 4; will-change: bottom; }
-.laser-l2 { position: absolute; width: 8px; height: 28px; background: #ff3838; box-shadow: 0 0 20px #ff3838; border-radius: 4px; z-index: 4; will-change: bottom; }
-.laser-l3 { position: absolute; width: 10px; height: 30px; background: #2ecc71; box-shadow: 0 0 22px #2ecc71; border-radius: 5px; z-index: 4; will-change: bottom; }
+.warship-entity {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    will-change: transform;
+    pointer-events: none;
+}
 
-.laser-plasma_blue { position: absolute; width: 8px; height: 30px; background: #00f3ff; box-shadow: 0 0 25px #00f3ff, 0 0 10px #ffffff; border-radius: 4px; z-index: 4; will-change: bottom; }
-.laser-lava_red { position: absolute; width: 9px; height: 32px; background: #ff3838; box-shadow: 0 0 25px #ff3838, 0 0 12px #f1c40f; border-radius: 5px; z-index: 4; will-change: bottom; }
-.laser-emerald_quantum { position: absolute; width: 9px; height: 32px; background: #2ecc71; box-shadow: 0 0 25px #2ecc71, 0 0 12px #00f3ff; border-radius: 5px; z-index: 4; will-change: bottom; }
-.laser-blackhole_purple { position: absolute; width: 11px; height: 34px; background: #8e44ad; box-shadow: 0 0 28px #8e44ad, 0 0 14px #e74c3c; border-radius: 6px; z-index: 4; will-change: bottom; }
-.laser-supernova_gold { position: absolute; width: 12px; height: 36px; background: #f1c40f; box-shadow: 0 0 30px #f1c40f, 0 0 15px #ffffff; border-radius: 6px; z-index: 4; will-change: bottom; }
+.warship-hit-flash {
+    filter: brightness(2.4) drop-shadow(0 0 14px #ffffff) !important;
+}
+
+.hp-bar-mini {
+    width: 38px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    margin-bottom: 2px;
+    overflow: hidden;
+}
+.hp-bar-mini-fill {
+    height: 100%;
+    background: #2ecc71;
+    width: 100%;
+}
+
+/* قذائف اللاعب والعدو (GPU Accelerated) */
+.proj-entity {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.laser-l1 { width: 5px; height: 22px; background: #00f3ff; box-shadow: 0 0 12px #00f3ff; border-radius: 3px; }
+.laser-l2 { width: 7px; height: 26px; background: #ff3838; box-shadow: 0 0 14px #ff3838; border-radius: 4px; }
+.laser-l3 { width: 8px; height: 28px; background: #2ecc71; box-shadow: 0 0 16px #2ecc71; border-radius: 5px; }
+
+.laser-plasma_blue { width: 7px; height: 28px; background: #00f3ff; box-shadow: 0 0 18px #00f3ff; border-radius: 4px; }
+.laser-lava_red { width: 8px; height: 30px; background: #ff3838; box-shadow: 0 0 18px #ff3838; border-radius: 5px; }
+.laser-emerald_quantum { width: 8px; height: 30px; background: #2ecc71; box-shadow: 0 0 18px #2ecc71; border-radius: 5px; }
+.laser-blackhole_purple { width: 10px; height: 32px; background: #8e44ad; box-shadow: 0 0 20px #8e44ad; border-radius: 6px; }
+.laser-supernova_gold { width: 11px; height: 34px; background: #f1c40f; box-shadow: 0 0 22px #f1c40f; border-radius: 6px; }
 
 .missile {
-    position: absolute;
-    width: 12px;
-    height: 36px;
+    width: 10px;
+    height: 32px;
     background: linear-gradient(to top, #f1c40f, #e74c3c);
-    box-shadow: 0 0 28px #f1c40f;
+    box-shadow: 0 0 20px #f1c40f;
     border-radius: 6px;
-    z-index: 4;
-    will-change: bottom;
+}
+
+/* الصواريخ الموجهة ذاتياً */
+.homing-missile {
+    width: 11px;
+    height: 28px;
+    background: linear-gradient(to top, #00f3ff, #ff9f43, #ff3838);
+    box-shadow: 0 0 18px #ff9f43, 0 0 8px #ffffff;
+    border-radius: 6px 6px 2px 2px;
+}
+
+/* موجة النبضة الكهرومغناطيسية EMP */
+.emp-shockwave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #00f3ff;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.35) 0%, rgba(241, 196, 15, 0.15) 60%, transparent 75%);
+    box-shadow: 0 0 35px #00f3ff, inset 0 0 25px #00f3ff;
+    z-index: 8;
+    pointer-events: none;
+    animation: empExpand 0.55s ease-out forwards;
+    will-change: transform, opacity;
+}
+@keyframes empExpand {
+    0% { transform: translate3d(var(--empx), var(--empy), 0) scale(0.3); opacity: 1; }
+    100% { transform: translate3d(var(--empx), var(--empy), 0) scale(5.5); opacity: 0; }
+}
+
+/* الشعاع الكوني المستمر (Hyper Beam) */
+#hyper-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 500px;
+    background: linear-gradient(90deg, rgba(0,243,255,0.15) 0%, #00f3ff 25%, #ffffff 50%, #ffd32a 75%, rgba(241,196,15,0.15) 100%);
+    box-shadow: 0 0 28px #00f3ff, 0 0 45px #ffd32a;
+    border-radius: 0 0 18px 18px;
+    z-index: 6;
+    pointer-events: none;
+    will-change: transform;
+    animation: beamFlicker 0.08s infinite alternate;
+}
+@keyframes beamFlicker {
+    from { opacity: 0.88; filter: brightness(1); }
+    to { opacity: 1; filter: brightness(1.3); }
+}
+
+/* قذائف الأعداء والزعماء */
+.enemy-bolt-pharaoh {
+    width: 8px;
+    height: 20px;
+    background: radial-gradient(circle, #ffffff 15%, #ffd32a 60%, #e67e22 100%);
+    box-shadow: 0 0 12px #ffd32a;
+    border-radius: 50%;
+}
+.enemy-bolt-merc {
+    width: 7px;
+    height: 22px;
+    background: linear-gradient(to bottom, #ff9f43, #ff3838);
+    box-shadow: 0 0 12px #ff3838;
+    border-radius: 4px;
+}
+.enemy-bolt-boss {
+    width: 12px;
+    height: 24px;
+    background: radial-gradient(circle, #ffffff 20%, #ff007f 70%, #8e44ad 100%);
+    box-shadow: 0 0 16px #ff007f;
+    border-radius: 50%;
 }
 
 .split-laser-p1 { position: absolute; width: 8px; height: 25px; background: #00f3ff; box-shadow: 0 0 15px #00f3ff; border-radius: 4px; z-index: 6; will-change: top; }
@@ -431,18 +660,20 @@ body.kids-theme .tab-btn.active {
 
 .explosion {
     position: absolute;
-    width: 90px;
-    height: 90px;
-    background: radial-gradient(circle, rgba(255,165,2,1) 0%, rgba(255,71,87,0.85) 50%, transparent 80%);
+    top: 0;
+    left: 0;
+    width: 76px;
+    height: 76px;
+    background: radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,71,87,0.85) 55%, transparent 80%);
     border-radius: 50%;
-    z-index: 6;
-    transform: translate(-50%, -50%);
-    animation: explodeAnim 0.35s forwards;
+    z-index: 7;
+    animation: explodeAnim 0.3s forwards;
     pointer-events: none;
+    will-change: transform, opacity;
 }
 @keyframes explodeAnim {
-    0% { transform: scale(0.2); opacity: 1; }
-    100% { transform: scale(2.2); opacity: 0; }
+    0% { transform: translate3d(var(--ex), var(--ey), 0) scale(0.3); opacity: 1; }
+    100% { transform: translate3d(var(--ex), var(--ey), 0) scale(1.9); opacity: 0; }
 }
 
 #login-screen {
@@ -572,7 +803,6 @@ body.kids-theme .tab-btn.active {
     box-sizing: border-box;
 }
 
-/* تنسيقات حاوية ومربعات الشات المحدثة والتفاعلية */
 .chat-box-container {
     display: flex;
     flex-direction: column;
@@ -678,7 +908,6 @@ body.kids-theme .tab-btn.active {
     cursor: grabbing;
 }
 
-/* تنسيقات متجر أساطير الفضاء الموسع المدمجة */
 .gem-badge-bar {
     display: flex;
     gap: 6px;
@@ -709,7 +938,7 @@ body.kids-theme .tab-btn.active {
 
 .tab-btn {
     background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(0,243,255,0.3);
+    border: 1px solid rgba(0, 243, 255, 0.3);
     color: #a4b0be;
     padding: 3px 7px;
     font-size: 0.62rem;
