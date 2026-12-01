@@ -97,8 +97,8 @@ jobs:
           # 6. توحيد إصدارات SDK لجميع الإضافات في variables.gradle
           if [ -f "android/variables.gradle" ]; then
             sed -i 's/minSdkVersion = .*/minSdkVersion = 24/g' android/variables.gradle
-            sed -i 's/compileSdkVersion = .*/compileSdkVersion = 35/g' android/variables.gradle
-            sed -i 's/targetSdkVersion = .*/targetSdkVersion = 35/g' android/variables.gradle
+            sed -i 's/compileSdkVersion = .*/compileSdkVersion = 36/g' android/variables.gradle
+            sed -i 's/targetSdkVersion = .*/targetSdkVersion = 36/g' android/variables.gradle
           fi
 
           # 7. إعداد ملفات الأذونات والـ AndroidManifest و strings.xml
@@ -116,7 +116,7 @@ jobs:
           cat << EOF_STRINGS > android/app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">مكتبة الألعاب الفضائية V10.1.3</string>
+              <string name="app_name">مكتبة الألعاب الفضائية V10.1.4</string>
               <string name="title_activity_main">MainActivity</string>
               <string name="package_name">$PKG_NAME</string>
               <string name="custom_url_scheme">$PKG_NAME</string>
@@ -186,8 +186,8 @@ jobs:
           android {
               defaultConfig {
                   applicationId System.getenv('PACKAGE_NAME') ?: 'io.github.karamegy.giti'
-                  versionCode 10013
-                  versionName "10.1.3"
+                  versionCode 10014
+                  versionName "10.1.4"
               }
               signingConfigs {
                   release {
@@ -226,13 +226,13 @@ jobs:
       - name: Upload Signed APK Artifact (Direct Install)
         uses: actions/upload-artifact@v4
         with:
-          name: SpaceGame-V10.1.3-APK
+          name: SpaceGame-V10.1.4-APK
           path: android/app/build/outputs/apk/release/*.apk
 
       - name: Upload Signed AAB Bundle Artifact (Google Play)
         uses: actions/upload-artifact@v4
         with:
-          name: SpaceGame-V10.1.3-AAB
+          name: SpaceGame-V10.1.4-AAB
           path: android/app/build/outputs/bundle/release/*.aab
 
   deploy-pages:
