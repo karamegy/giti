@@ -16,6 +16,17 @@ concurrency:
   group: "pages-and-android-build"
   cancel-in-progress: true
 
+env:
+  APP_DISPLAY_NAME: 'مكتبة الألعاب الفضائية V10.1.4'
+  # ارفع VERSION_CODE إلى 10015 و VERSION_NAME إلى 10.1.5 قبل رفع تحديث جديد على Google Play
+  VERSION_CODE: '10014'
+  VERSION_NAME: '10.1.4'
+  MIN_SDK: '24'
+  COMPILE_SDK: '36'
+  TARGET_SDK: '36'
+  # الصق بصمة SHA-256 المعتمدة من ملخص البناء لقفل الشهادة ومنع أي تغيير مستقبلي بالخطأ
+  EXPECTED_SHA256: ''
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -35,28 +46,50 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Build Android App with Capacitor & Gradle
+      - name: Build Signed Android App (APK + AAB)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || secrets.KEYSTORE_FILE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           PACKAGE_NAME: ${{ secrets.PACKAGE_NAME }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           set -e
 
-          # 1. تجهيز مجلد الويب www
+          # 1. التحقق الإلزامي من أسرار التوقيع قبل البدء (منع البناء غير الموقّع بصمت)
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::أحد أسرار التوقيع ناقص في GitHub Secrets (KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD)."
+            exit 1
+          fi
+
+          # 2. تجهيز مجلد الويب www بنظافة تامة دون تسريب أي ملفات حساسة أو ملفات نظام
           rm -rf www
           mkdir -p www
-          cp -r index.html style.css app.js manifest.json privacy.html sw.js icon-*.png www/ 2>/dev/null || cp -r * www/ 2>/dev/null || true
-          rm -rf www/android www/node_modules www/.git www/.github
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='android' \
+            --exclude='www' \
+            --exclude='assets' \
+            --exclude='node_modules' \
+            --exclude='package*.json' \
+            --exclude='capacitor.config.json' \
+            --exclude='google-services.json' \
+            --exclude='*.keystore' \
+            --exclude='*.jks' \
+            --exclude='*.apk' \
+            --exclude='*.aab' \
+            --exclude='*.java' \
+            --exclude='README.md' \
+            ./ www/
 
-          # 2. إنشاء ملف capacitor.config.json (الإصدار المرفوع V10.1.3)
+          # 3. إنشاء ملف capacitor.config.json موحّد الإصدار
           PKG_NAME="${PACKAGE_NAME:-io.github.karamegy.giti}"
           cat << EOF > capacitor.config.json
           {
             "appId": "$PKG_NAME",
-            "appName": "مكتبة الألعاب الفضائية V10.1.3",
+            "appName": "$APP_DISPLAY_NAME",
             "webDir": "www",
             "plugins": {
               "GoogleAuth": {
@@ -68,7 +101,7 @@ jobs:
           }
           EOF
 
-          # 3. تثبيت حزم Capacitor بإصدارات متوافقة ومستقرة (Capacitor 6)
+          # 4. تثبيت حزم Capacitor بإصدارات مستقرة (Capacitor 6)
           npm install --legacy-peer-deps \
             @capacitor/cli@^6.1.2 \
             @capacitor/core@^6.1.2 \
@@ -79,11 +112,11 @@ jobs:
             @codetrix-studio/capacitor-google-auth@^3.4.0-rc.4 \
             --save-dev
 
-          # 4. إعادة إضافة منصة أندرويد
+          # 5. إعادة إضافة منصة أندرويد
           rm -rf android
           npx cap add android
 
-          # 5. توليد الأيقونات
+          # 6. توليد الأيقونات بجميع المقاسات
           mkdir -p assets
           if [ -f "icon-512.png" ]; then
             cp icon-512.png assets/icon.png
@@ -94,14 +127,14 @@ jobs:
           fi
           npx @capacitor/assets generate --android || true
 
-          # 6. توحيد إصدارات SDK لجميع الإضافات في variables.gradle
+          # 7. توحيد إصدارات SDK في variables.gradle
           if [ -f "android/variables.gradle" ]; then
-            sed -i 's/minSdkVersion = .*/minSdkVersion = 24/g' android/variables.gradle
-            sed -i 's/compileSdkVersion = .*/compileSdkVersion = 36/g' android/variables.gradle
-            sed -i 's/targetSdkVersion = .*/targetSdkVersion = 36/g' android/variables.gradle
+            sed -i "s/minSdkVersion = .*/minSdkVersion = $MIN_SDK/g" android/variables.gradle
+            sed -i "s/compileSdkVersion = .*/compileSdkVersion = $COMPILE_SDK/g" android/variables.gradle
+            sed -i "s/targetSdkVersion = .*/targetSdkVersion = $TARGET_SDK/g" android/variables.gradle
           fi
 
-          # 7. إعداد ملفات الأذونات والـ AndroidManifest و strings.xml
+          # 8. إعداد file_paths.xml و strings.xml و AndroidManifest.xml (متوافق مع AGP 8+ و API 36)
           mkdir -p android/app/src/main/res/xml/
           cat << 'EOF_PATHS' > android/app/src/main/res/xml/file_paths.xml
           <?xml version="1.0" encoding="utf-8"?>
@@ -116,7 +149,7 @@ jobs:
           cat << EOF_STRINGS > android/app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">مكتبة الألعاب الفضائية V10.1.4</string>
+              <string name="app_name">$APP_DISPLAY_NAME</string>
               <string name="title_activity_main">MainActivity</string>
               <string name="package_name">$PKG_NAME</string>
               <string name="custom_url_scheme">$PKG_NAME</string>
@@ -127,8 +160,7 @@ jobs:
           cat << EOF_MANIFEST > android/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:tools="http://schemas.android.com/tools"
-              package="$PKG_NAME">
+              xmlns:tools="http://schemas.android.com/tools">
 
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -137,18 +169,18 @@ jobs:
               <uses-permission android:name="android.permission.WAKE_LOCK" />
 
               <application
-                  android:allowBackup="true"
+                  android:allowBackup="false"
                   android:icon="@mipmap/ic_launcher"
                   android:label="@string/app_name"
                   android:roundIcon="@mipmap/ic_launcher_round"
                   android:supportsRtl="true"
-                  android:usesCleartextTraffic="true"
+                  android:usesCleartextTraffic="false"
                   android:theme="@style/AppTheme"
                   tools:overrideLibrary="com.getcapacitor.android">
 
                   <activity
                       android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
-                      android:name="$PKG_NAME.MainActivity"
+                      android:name=".MainActivity"
                       android:label="@string/title_activity_main"
                       android:theme="@style/AppTheme.NoActionBarLaunch"
                       android:launchMode="singleTask"
@@ -163,7 +195,7 @@ jobs:
 
                   <provider
                       android:name="androidx.core.content.FileProvider"
-                      android:authorities="$PKG_NAME.fileprovider"
+                      android:authorities="\${applicationId}.fileprovider"
                       android:exported="false"
                       android:grantUriPermissions="true">
                       <meta-data
@@ -175,19 +207,42 @@ jobs:
           </manifest>
           EOF_MANIFEST
 
-          # 8. استخراج شهادة التوقيع
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/app/signing.keystore
+          # 9. استخراج شهادة التوقيع بأمان والتحقق من البصمة
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > android/app/signing.keystore
+
+          KEYTOOL_OUT="$(keytool -list -v \
+            -keystore android/app/signing.keystore \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -alias "$KEY_ALIAS")"
+
+          SHA1="$(printf '%s\n' "$KEYTOOL_OUT" | sed -n 's/.*SHA-\?1: *\([0-9A-Fa-f:]*\).*/\1/p' | head -n1 | tr -d ' \r')"
+          SHA256="$(printf '%s\n' "$KEYTOOL_OUT" | sed -n 's/.*SHA-\?256: *\([0-9A-Fa-f:]*\).*/\1/p' | head -n1 | tr -d ' \r')"
+
+          if [ -z "$SHA256" ]; then
+            echo "::error::تعذر قراءة شهادة التوقيع! تأكد من صحة KEYSTORE_BASE64 وكلمات المرور والـ KEY_ALIAS."
+            exit 1
           fi
 
-          # 9. إعداد التوقيع ورفع رقم الإصدار في Gradle
-          cat << 'EOF_GRADLE' >> android/app/build.gradle
+          if [ -n "$EXPECTED_SHA256" ] && [ "$SHA256" != "$EXPECTED_SHA256" ]; then
+            echo "::error::بصمة الشهادة ($SHA256) لا تطابق البصمة المعتمدة ($EXPECTED_SHA256)!"
+            exit 1
+          fi
+
+          {
+            echo "## $APP_DISPLAY_NAME — v${VERSION_NAME} (${VERSION_CODE})"
+            echo "- **Package:** \`${PKG_NAME}\`"
+            echo "- **SHA-1:** \`${SHA1}\`"
+            echo "- **SHA-256:** \`${SHA256}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # 10. إعداد التوقيع ورقم الإصدار في Gradle
+          cat << EOF_GRADLE >> android/app/build.gradle
 
           android {
               defaultConfig {
-                  applicationId System.getenv('PACKAGE_NAME') ?: 'io.github.karamegy.giti'
-                  versionCode 10014
-                  versionName "10.1.4"
+                  applicationId "$PKG_NAME"
+                  versionCode $VERSION_CODE
+                  versionName "$VERSION_NAME"
               }
               signingConfigs {
                   release {
@@ -199,9 +254,7 @@ jobs:
               }
               buildTypes {
                   release {
-                      if (file('signing.keystore').exists() && file('signing.keystore').length() > 0) {
-                          signingConfig signingConfigs.release
-                      }
+                      signingConfig signingConfigs.release
                       minifyEnabled false
                       shrinkResources false
                   }
@@ -209,31 +262,47 @@ jobs:
           }
           EOF_GRADLE
 
-          # 10. تفعيل Google Services فقط في حال وجود google-services.json
+          # 11. تفعيل Google Services من Secrets (أو تحذير إن كان الملف موجوداً في الجذر)
           if [ -f "google-services.json" ]; then
-            cp google-services.json android/app/
-            sed -i "/dependencies {/a \        classpath 'com.google.gms:google-services:4.4.1'" android/build.gradle
+            echo "::warning::تنبيه أمني: ملف google-services.json موجود في جذر المستودع! يُرجى حذفه وحفظه في السر GOOGLE_SERVICES_JSON."
+          fi
+
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            if [[ "$GOOGLE_SERVICES_JSON" =~ ^[[:space:]]*\{ ]]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            else
+              printf '%s' "$GOOGLE_SERVICES_JSON" | tr -d ' \r\n' | base64 -d > android/app/google-services.json
+            fi
+          elif [ -f "google-services.json" ]; then
+            cp google-services.json android/app/google-services.json
+          fi
+
+          if [ -f "android/app/google-services.json" ]; then
+            sed -i "/dependencies {/a \        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
             echo "apply plugin: 'com.google.gms.google-services'" >> android/app/build.gradle
           fi
 
-          # 11. مزامنة البناء والتنفيذ
+          # 12. مزامنة البناء والتنفيذ
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
-          ./gradlew bundleRelease --no-daemon --stacktrace
+          ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Upload Signed APK Artifact (Direct Install)
         uses: actions/upload-artifact@v4
         with:
-          name: SpaceGame-V10.1.4-APK
+          name: SpaceGame-V${{ env.VERSION_NAME }}-APK
           path: android/app/build/outputs/apk/release/*.apk
 
       - name: Upload Signed AAB Bundle Artifact (Google Play)
         uses: actions/upload-artifact@v4
         with:
-          name: SpaceGame-V10.1.4-AAB
+          name: SpaceGame-V${{ env.VERSION_NAME }}-AAB
           path: android/app/build/outputs/bundle/release/*.aab
+
+      - name: Cleanup sensitive files
+        if: always()
+        run: rm -rf android/app/signing.keystore android/app/google-services.json
 
   deploy-pages:
     needs: build-android
@@ -245,13 +314,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare Clean Static Web Folder (No Secrets)
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='android' \
+            --exclude='node_modules' \
+            --exclude='google-services.json' \
+            --exclude='*.keystore' \
+            --exclude='*.jks' \
+            --exclude='*.pem' \
+            --exclude='*.der' \
+            --exclude='*.java' \
+            ./ _site/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Static Web Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
