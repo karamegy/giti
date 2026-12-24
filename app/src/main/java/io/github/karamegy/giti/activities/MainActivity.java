@@ -3,6 +3,7 @@ package io.github.karamegy.giti.activities;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
@@ -15,18 +16,21 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.ads.AdView;
 import com.google.firebase.firestore.ListenerRegistration;
-import io.github.karamegy.giti.ads.AdManager;
 
 import java.util.List;
 
 import io.github.karamegy.giti.R;
 import io.github.karamegy.giti.adapters.AdminUserAdapter;
 import io.github.karamegy.giti.adapters.ChatAdapter;
+import io.github.karamegy.giti.ads.AdManager;
 import io.github.karamegy.giti.data.FirebaseManager;
 import io.github.karamegy.giti.models.PilotData;
 
@@ -85,6 +89,20 @@ public class MainActivity extends AppCompatActivity {
         pilot = fm.getCurrentPilot();
 
         bindViews();
+
+        // ضبط الهوامش العلوية والسفلية لأندرويد 15/16 حتى لا تتداخل مع الساعة أو أزرار الموبايل
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(rootContainer);
+
+        // رفع زر المتجر العائم فوق بانر الإعلان والقائمة السفلية
+        FrameLayout.LayoutParams fabLp = (FrameLayout.LayoutParams) fabStore.getLayoutParams();
+        fabLp.bottomMargin = (int) (130 * getResources().getDisplayMetrics().density);
+        fabStore.setLayoutParams(fabLp);
+
         buildGamesButtons();
         setupEmojiBar();
         setupChat();
@@ -92,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
         setupDraggableFab();
         setupActions();
         updateProfileUi();
+        switchTab(0);
         AdManager.init(this, pilot.isKidsAccount());
         bannerAdView = AdManager.attachBanner(this, findViewById(R.id.adBannerContainer));
         AdManager.preloadInterstitial(this);
@@ -274,8 +293,10 @@ public class MainActivity extends AppCompatActivity {
                     startY[0] = event.getRawY();
                     return true;
                 case MotionEvent.ACTION_MOVE:
+                    float minY = rootContainer.getPaddingTop() + 70;
+                    float maxY = rootContainer.getHeight() - rootContainer.getPaddingBottom() - v.getHeight() - 120;
                     float nx = Math.max(12, Math.min(rootContainer.getWidth() - v.getWidth() - 12, event.getRawX() + dX[0]));
-                    float ny = Math.max(80, Math.min(rootContainer.getHeight() - v.getHeight() - 80, event.getRawY() + dY[0]));
+                    float ny = Math.max(minY, Math.min(maxY, event.getRawY() + dY[0]));
                     v.setX(nx);
                     v.setY(ny);
                     return true;
@@ -322,7 +343,9 @@ public class MainActivity extends AppCompatActivity {
 
         TextView[] navs = {navGames, navStore, navChat, navAdmin, navSupport};
         for (int i = 0; i < navs.length; i++) {
-            navs[i].setTextColor(i == idx ? Color.parseColor("#00F3FF") : Color.parseColor("#A4B0BE"));
+            boolean active = (i == idx);
+            navs[i].setTextColor(active ? Color.parseColor("#00F3FF") : Color.parseColor("#D2DAE2"));
+            navs[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
         }
     }
 
