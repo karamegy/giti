@@ -6,7 +6,7 @@
     <!-- معرف تطبيق AdMob الحقيقي الخاص باللعبة -->
     <string name="admob_app_id" translatable="false">ca-app-pub-6651309355082807~4727243297</string>
 
-    <!-- معرفات الوحدات الإعلانية (معرفات اختبار جوجل الرسمية مؤقتاً - استبدلها بمعرفات وحداتك من AdMob قبل النشر النهائي) -->
-    <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
-    <string name="admob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <!-- معرفات الوحدات الإعلانية الحقيقية (بانر + بيني) -->
+    <string name="admob_banner_id" translatable="false">ca-app-pub-6651309355082807/6963400414</string>
+    <string name="admob_interstitial_id" translatable="false">ca-app-pub-6651309355082807/2832583718</string>
 </resources>
