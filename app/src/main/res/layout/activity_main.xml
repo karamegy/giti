@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_space_gradient">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top Profile Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:background="#E6080A1F">
+
+            <TextView
+                android:id="@+id/tvAvatar"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:gravity="center"
+                android:text="🛸"
+                android:textSize="22sp"
+                android:background="@drawable/btn_circle_emp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingHorizontal="10dp">
+
+                <TextView
+                    android:id="@+id/tvWelcomePilot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="مرحباً بك يا بطل"
+                    android:textColor="@color/neon_cyan"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvPilotRank"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="مجاني لجميع الأعمار (3-30)"
+                    android:textColor="@color/neon_green"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="end"
+                android:background="@drawable/bg_badge_neon"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <TextView
+                    android:id="@+id/tvHeaderGems"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💎 0"
+                    android:textColor="@color/neon_cyan"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHeaderStars"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⭐ 0"
+                    android:textColor="@color/neon_gold"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Sections Container -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- 1. Games Section -->
+            <ScrollView
+                android:id="@+id/secGames"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:clipToPadding="false">
+
+                <LinearLayout
+                    android:id="@+id/gamesListContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="70dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🎮 معارك الفضاء والأسطول الفرعوني والمرتزقة (11 لعبة)"
+                        android:textColor="@color/neon_cyan"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 2. Store & Hangar Section -->
+            <ScrollView
+                android:id="@+id/secStore"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card_neon"
+                        android:padding="14dp"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="🛡️ تطبيق عائلي آمن ومجاني 100%"
+                            android:textColor="@color/neon_green"
+                            android:textStyle="bold"
+                            android:textSize="15sp"
+                            android:gravity="center" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="جميع الألعاب والمستويات مفتوحة مجاناً! اجمع الجواهر والنجوم أثناء المعارك لترقية أسلحتك ومجراتك."
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:gravity="center" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnOpenLegendsStore"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="🛒 دخول متجر أساطير الفضاء الموسع"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:background="@drawable/btn_grad_gold"
+                        android:backgroundTint="@null"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnOpenCockpit"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="🛰️ محاكاة الكابينة والرادار الحي"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:background="@drawable/btn_grad_green"
+                        android:backgroundTint="@null"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnQuickGarage"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="🛸 مرآب المركبات الفضائية السريع"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:background="@drawable/btn_grad_orange"
+                        android:backgroundTint="@null"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnOpenInventory"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="🎒 فتح حقيبة المقتنيات"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:background="@drawable/btn_grad_purple"
+                        android:backgroundTint="@null" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 3. Pilots Chat Section -->
+            <LinearLayout
+                android:id="@+id/secChat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="💬 شات الطيارين العام المباشر"
+                    android:textColor="@color/neon_cyan"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="6dp" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:background="#66000000"
+                    android:paddingVertical="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/emojiBar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:paddingVertical="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="6dp">
+
+                    <EditText
+                        android:id="@+id/etChatMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:hint="اكتب رسالة للطيارين..."
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#88A4B0BE"
+                        android:background="@drawable/bg_input_neon"
+                        android:paddingHorizontal="12dp"
+                        android:textSize="13sp"
+                        android:layout_marginEnd="6dp" />
+
+                    <Button
+                        android:id="@+id/btnSendChat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="إرسال"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_grad_cyan"
+                        android:backgroundTint="@null"
+                        android:paddingHorizontal="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 4. Admin Section -->
+            <LinearLayout
+                android:id="@+id/secAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🛡️ لوحة إدارة الشات والحسابات (Admin)"
+                    android:textColor="@color/neon_red"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAdminUsers"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnRefreshAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:text="🔄 تحديث قائمة الطيارين"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:background="@drawable/btn_grad_red"
+                    android:backgroundTint="@null" />
+            </LinearLayout>
+
+            <!-- 5. Safety & Support Section -->
+            <ScrollView
+                android:id="@+id/secSupport"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_card_neon"
+                        android:padding="16dp"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="👨‍💻 معلومات المؤسس والمطور"
+                            android:textColor="@color/neon_cyan"
+                            android:textStyle="bold"
+                            android:textSize="15sp"
+                            android:layout_marginBottom="6dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="• المطور: كرم حمدي عبد العظيم (karam.apk / Malak Haret)\n• المقر: جمهورية مصر العربية 🇪🇬\n• البريد: haretg@gmail.com | eelkady188@gmail.com\n• الهاتف: +201114099799\n• الإصدار: V11.0 Pure Native Engine (60 FPS)"
+                            android:textColor="#E0E6ED"
+                            android:textSize="13sp"
+                            android:lineSpacingExtra="4dp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnOpenPolicy"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="📜 سياسة الخصوصية وإقرار الأذونات"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_grad_blue"
+                        android:backgroundTint="@null"
+                        android:layout_marginBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btnLogout"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="🚪 تسجيل خروج"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_grad_red"
+                        android:backgroundTint="@null" />
+                </LinearLayout>
+            </ScrollView>
+
+        </FrameLayout>
+
+        <!-- AdMob Banner Container (Family Safe) -->
+        <FrameLayout
+            android:id="@+id/adBannerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#E6060818"
+            android:gravity="center"
+            android:paddingVertical="2dp" />
+
+        <!-- Bottom Navigation Bar -->
+        <LinearLayout
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:orientation="horizontal"
+            android:background="#F2080A20"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/navGames"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="🎮\nالألعاب"
+                android:textColor="@color/neon_cyan"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/navStore"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="🛸\nالمتاجر"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/navChat"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="💬\nالشات"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/navAdmin"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="🛡️\nالمدير"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/navSupport"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="🛠️\nالأمان"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Draggable Floating Store FAB -->
+    <TextView
+        android:id="@+id/fabStore"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="18dp"
+        android:layout_marginBottom="78dp"
+        android:gravity="center"
+        android:text="🛒"
+        android:textSize="24sp"
+        android:background="@drawable/btn_circle_fab"
+        android:elevation="10dp" />
+
+</FrameLayout>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_space_gradient">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <io.github.karamegy.giti.engine.RadarView
+            android:id="@+id/loginRadarView"
+            android:layout_width="115dp"
+            android:layout_height="115dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🌌 مكتبة الألعاب الفضائية"
+            android:textColor="@color/neon_cyan"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="إصدار Native فائق السرعة • عائلي وآمن (للأعمار 3 - 30 سنة)"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:gravity="center" />
+
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:maxLength="35"
+            android:hint="اسم الطيار (أدخل admin للمدير)..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#88A4B0BE"
+            android:gravity="center"
+            android:background="@drawable/bg_input_neon"
+            android:paddingHorizontal="14dp"
+            android:inputType="textPersonName"
+            android:layout_marginBottom="10dp" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="الرقم السري (اختياري)..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#88A4B0BE"
+            android:gravity="center"
+            android:background="@drawable/bg_input_neon"
+            android:paddingHorizontal="14dp"
+            android:inputType="textPassword"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🚀 ابدأ اللعب فوراً"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:background="@drawable/btn_grad_cyan"
+            android:backgroundTint="@null"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="✨ تسجيل حساب جديد"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:background="@drawable/btn_grad_green"
+            android:backgroundTint="@null"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnGoogleLogin"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🌐 الدخول باستخدام Google"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:background="@drawable/btn_grad_google"
+            android:backgroundTint="@null"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnPrivacy"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="📜 سياسة الخصوصية والأذونات"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:background="@drawable/btn_grad_blue"
+            android:backgroundTint="@null" />
+
+        <ProgressBar
+            android:id="@+id/loginProgress"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="14dp"
+            android:visibility="gone"
+            android:indeterminateTint="@color/neon_cyan" />
+
+    </LinearLayout>
+</ScrollView>

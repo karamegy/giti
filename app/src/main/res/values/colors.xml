@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="space_bg_deep">#020208</color>
+    <color name="space_bg_panel">#0B0C2A</color>
+    <color name="space_bg_card">#14183D</color>
+    <color name="neon_cyan">#00F3FF</color>
+    <color name="neon_gold">#F1C40F</color>
+    <color name="neon_green">#2ECC71</color>
+    <color name="neon_red">#FF3838</color>
+    <color name="neon_purple">#9B59B6</color>
+    <color name="neon_orange">#FF9F43</color>
+    <color name="neon_blue">#0984E3</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A4B0BE</color>
+    <color name="kids_bg_start">#FF9FF3</color>
+    <color name="kids_bg_end">#FECA57</color>
+    <color name="kids_card">#FFF0F5</color>
+    <color name="kids_text">#2C3E50</color>
+</resources>

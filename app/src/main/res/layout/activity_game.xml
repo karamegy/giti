@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/space_bg_deep"
+    android:keepScreenOn="true">
+
+    <!-- 60 FPS Native Canvas Game Engine -->
+    <io.github.karamegy.giti.engine.SpaceGameView
+        android:id="@+id/spaceGameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Gameplay HUD -->
+    <LinearLayout
+        android:id="@+id/hudTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⭐ 0"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/bg_badge_neon"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/tvLevel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚔️ م1"
+            android:textColor="@color/neon_gold"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/bg_badge_gold"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/tvLives"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❤️ 12"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/bg_badge_neon"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/tvLiveGems"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💎 0"
+            android:textColor="@color/neon_cyan"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/bg_badge_neon"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="4dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnSound"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="🔊"
+            android:textSize="14sp"
+            android:background="@drawable/btn_grad_blue"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/btnSnap"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="📸"
+            android:textSize="14sp"
+            android:background="@drawable/btn_grad_purple"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/btnHome"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="🏠"
+            android:textSize="14sp"
+            android:background="@drawable/btn_grad_cyan"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
+            android:id="@+id/btnPause"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="⏸️"
+            android:textSize="14sp"
+            android:background="@drawable/btn_grad_red" />
+    </LinearLayout>
+
+    <!-- Boss HP Bar HUD -->
+    <LinearLayout
+        android:id="@+id/bossHudBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="52dp"
+        android:layout_marginHorizontal="14dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_badge_gold"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvBossName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="👑 سفينة القيادة"
+                android:textColor="@color/neon_gold"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBossHpPct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100%"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/pbBossHp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="4dp"
+            android:max="100"
+            android:progress="100"
+            android:progressTint="@color/neon_gold"
+            android:progressBackgroundTint="#33FFFFFF" />
+    </LinearLayout>
+
+    <!-- Wave / Combo Banner -->
+    <TextView
+        android:id="@+id/tvWaveBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="104dp"
+        android:background="@drawable/bg_badge_gold"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:text="⚔️ المستوى 1"
+        android:textColor="@color/neon_gold"
+        android:textStyle="bold"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- Tactical Controls (EMP, Fire/AutoFire, Hyper-Beam) -->
+    <LinearLayout
+        android:id="@+id/controlsBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/btnEmp"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/btn_circle_emp"
+            android:layout_marginEnd="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌀"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tvEmpPct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100%"
+                android:textColor="@color/neon_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnFire"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:gravity="center"
+            android:text="⚡"
+            android:textSize="28sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/btn_circle_fire" />
+
+        <LinearLayout
+            android:id="@+id/btnBeam"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/btn_circle_beam"
+            android:layout_marginStart="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="☀️"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tvBeamPct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100%"
+                android:textColor="@color/neon_gold"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Briefing / Pause / Game Over Overlay -->
+    <LinearLayout
+        android:id="@+id/gameOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp"
+        android:background="#E603030F">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_card_neon"
+            android:padding="22dp">
+
+            <TextView
+                android:id="@+id/tvOverlayTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="عنوان المعركة"
+                android:textColor="@color/neon_cyan"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvOverlayDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="وصف المعركة..."
+                android:textColor="#E0E6ED"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvOverlayHighScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="أعلى نتيجة سحابية: 0"
+                android:textColor="@color/neon_gold"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="18dp" />
+
+            <Button
+                android:id="@+id/btnOverlayPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="🚀 ابدأ التحدي الآن"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:background="@drawable/btn_grad_cyan"
+                android:backgroundTint="@null"
+                android:layout_marginBottom="10dp" />
+
+            <Button
+                android:id="@+id/btnOverlayMenu"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="🏠 العودة للقائمة الرئيسية"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:background="@drawable/btn_grad_purple"
+                android:backgroundTint="@null" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

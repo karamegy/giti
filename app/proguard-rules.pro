@@ -1,0 +1,4 @@
+-keep class io.github.karamegy.giti.models.** { *; }
+-keepclassmembers class io.github.karamegy.giti.models.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*

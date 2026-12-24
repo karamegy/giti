@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <io.github.karamegy.giti.engine.SplitScreenGameView
+        android:id="@+id/splitGameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Player 2 Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <Button
+            android:id="@+id/btnP2Fire"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="🔥 إطلاق P2"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/btn_grad_red"
+            android:backgroundTint="@null"
+            android:paddingHorizontal="14dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvP2Hud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="P2: ❤️ 12 | 🏆 0"
+            android:textColor="#FF6B6B"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:background="@drawable/bg_badge_neon"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp" />
+    </LinearLayout>
+
+    <!-- Player 1 Bottom Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <Button
+            android:id="@+id/btnSplitExit"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="🏠 خروج"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="@drawable/btn_grad_purple"
+            android:backgroundTint="@null"
+            android:paddingHorizontal="12dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvP1Hud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="P1: ❤️ 12 | 🏆 0"
+            android:textColor="@color/neon_cyan"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:background="@drawable/bg_badge_neon"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnP1Fire"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="⚡ إطلاق P1"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="@drawable/btn_grad_blue"
+            android:backgroundTint="@null"
+            android:paddingHorizontal="14dp" />
+    </LinearLayout>
+</FrameLayout>

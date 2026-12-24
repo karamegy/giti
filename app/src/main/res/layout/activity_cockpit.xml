@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@drawable/bg_space_gradient">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🛰️ محاكاة قمرة القيادة والرادار الكوني"
+        android:textColor="@color/neon_cyan"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="18dp" />
+
+    <io.github.karamegy.giti.engine.RadarView
+        android:id="@+id/cockpitRadar"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_marginBottom="18dp" />
+
+    <TextView
+        android:id="@+id/tvCockpitTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10"
+        android:textColor="@color/neon_gold"
+        android:textSize="38sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvCockpitStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="جاري مسح المجرة... رصد الأسطول الفرعوني والنيازك القريبة"
+        android:textColor="#E0E6ED"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_marginBottom="20dp" />
+
+    <Button
+        android:id="@+id/btnExitCockpit"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:text="🏠 العودة للمكتبة"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:background="@drawable/btn_grad_blue"
+        android:backgroundTint="@null" />
+</LinearLayout>
