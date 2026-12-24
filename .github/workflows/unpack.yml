@@ -1,0 +1,19 @@
+name: Unpack Native Project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into exact paths and push
+        run: |
+          unzip -o SpaceArcade-Native-v11.0.0-AdMob.zip -d .
+          rm -f SpaceArcade-Native-v11.0.0-AdMob.zip
+          git config user.name "karamegy"
+          git config user.email "haretg@gmail.com"
+          git add -A
+          git commit -m "Deploy Pure Native Android V11.0.0 with AdMob"
+          git push origin main
